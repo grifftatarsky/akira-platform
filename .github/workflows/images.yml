@@ -37,7 +37,6 @@ jobs:
           - { image: akira-decks,    dockerfile: DockerfileDecks }
           - { image: akira-jpss,     dockerfile: DockerfileJpss }
           - { image: akira-comms,    dockerfile: DockerfileComms }
-          - { image: akira-keycloak, dockerfile: DockerfileKeycloak }
           - { image: akira-web,      dockerfile: DockerfileWeb }
     steps:
       - uses: actions/checkout@v7
