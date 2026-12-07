@@ -21,7 +21,7 @@ RUN npx ng build akira-ng \
  && npx ng build president \
  && npx ng build jpss-ui
 
-FROM nginx:1.31.9
+FROM nginx:1.31.10
 COPY --from=build /src/dist/akira-ng/browser  /usr/share/nginx/html
 COPY --from=build /src/dist/ooze/browser      /usr/share/nginx/remotes/ooze
 COPY --from=build /src/dist/president/browser /usr/share/nginx/remotes/president
