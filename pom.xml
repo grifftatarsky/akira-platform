@@ -6,7 +6,7 @@
   <parent>
     <groupId>org.springframework.boot</groupId>
     <artifactId>spring-boot-starter-parent</artifactId>
-    <version>4.1.2</version>
+    <version>4.2.0</version>
     <relativePath/>
   </parent>
 
@@ -32,7 +32,7 @@
     <spring-addons.version>9.7.1</spring-addons.version>
     <keycloak.version>26.0.13</keycloak.version>
     <commons-io.version>2.22.0</commons-io.version>
-    <springdoc.version>3.2.0</springdoc.version>
+    <springdoc.version>3.2.1</springdoc.version>
   </properties>
 
   <dependencyManagement>
