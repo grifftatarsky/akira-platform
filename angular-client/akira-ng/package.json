@@ -39,7 +39,7 @@
     "@deck.gl/core": "^9.4.1",
     "@deck.gl/layers": "^9.4.1",
     "@deck.gl/maplibre": "^9.4.1",
-    "@luma.gl/core": "^9.4.2",
+    "@luma.gl/core": "^10.0.0",
     "@luma.gl/engine": "^9.4.2",
     "@stomp/stompjs": "^7.5.0",
     "@tailwindcss/postcss": "^4.3.5",
