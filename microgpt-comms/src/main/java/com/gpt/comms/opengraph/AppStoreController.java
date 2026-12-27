@@ -38,9 +38,9 @@ public class AppStoreController {
   public ResponseEntity<String> testFlight() {
     String origin = sanitizePublicOrigin(publicOrigin);
     return page(
-        "•bullet beta | TestFlight",
+        "•bullet Library Update | TestFlight",
         "Try the next version of a quiet list from Outpost",
-        origin + "/shareimg/bullet-testflight.png",
+        origin + "/shareimg/bullet-testflight-0.7.0.png",
         origin + TESTFLIGHT_PAGE,
         TESTFLIGHT_LINK,
         "TestFlight");

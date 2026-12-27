@@ -21,8 +21,8 @@ class AppStoreControllerTest {
   @DisplayName("the TestFlight link previews with its own card and opens TestFlight")
   void testFlight() {
     assertThat(controller.testFlight().getBody())
-        .contains("<title>•bullet beta | TestFlight</title>")
-        .contains("og:image\" content=\"https://outpostmessaging.com/shareimg/bullet-testflight.png\"")
+        .contains("<title>•bullet Library Update | TestFlight</title>")
+        .contains("og:image\" content=\"https://outpostmessaging.com/shareimg/bullet-testflight-0.7.0.png\"")
         .contains("og:url\" content=\"https://outpostmessaging.com/share/bullet/testflight\"")
         .contains("window.location.replace(\"https://testflight.apple.com/join/2yF6hF62\")")
         .contains("<a href=\"https://testflight.apple.com/join/2yF6hF62\"")
