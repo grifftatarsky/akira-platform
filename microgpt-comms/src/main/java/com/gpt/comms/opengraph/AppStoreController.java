@@ -15,19 +15,44 @@ import org.springframework.web.bind.annotation.RestController;
 @RequiredArgsConstructor
 public class AppStoreController {
 
-  private static final String TITLE = "•bullet | App Store";
-  private static final String DESCRIPTION = "A quiet list from Outpost";
-  private static final String IMAGE_PATH = "/shareimg/bullet.png";
   private static final String APP_STORE_LINK = "https://apps.apple.com/us/app/bullet/id6812961777";
+  private static final String TESTFLIGHT_LINK = "https://testflight.apple.com/join/2yF6hF62";
+  private static final String TESTFLIGHT_PAGE = "/share/bullet/testflight";
 
   @Value("${app.public-origin:https://localhost}")
   private String publicOrigin;
 
   @GetMapping(path = "/bullet/appstore", produces = MediaType.TEXT_HTML_VALUE)
-  public ResponseEntity<String> sharePage() {
+  public ResponseEntity<String> appStore() {
     String origin = sanitizePublicOrigin(publicOrigin);
-    String imageUrl = origin + IMAGE_PATH;
+    return page(
+        "•bullet | App Store",
+        "A quiet list from Outpost",
+        origin + "/shareimg/bullet.png",
+        APP_STORE_LINK,
+        APP_STORE_LINK,
+        "the App Store");
+  }
 
+  @GetMapping(path = "/bullet/testflight", produces = MediaType.TEXT_HTML_VALUE)
+  public ResponseEntity<String> testFlight() {
+    String origin = sanitizePublicOrigin(publicOrigin);
+    return page(
+        "•bullet beta | TestFlight",
+        "Try the next version of a quiet list from Outpost",
+        origin + "/shareimg/bullet-testflight.png",
+        origin + TESTFLIGHT_PAGE,
+        TESTFLIGHT_LINK,
+        "TestFlight");
+  }
+
+  private static ResponseEntity<String> page(
+      String title,
+      String description,
+      String imageUrl,
+      String pageUrl,
+      String destination,
+      String destinationName) {
     String html =
         """
         <!doctype html>
@@ -49,7 +74,7 @@ public class AppStoreController {
             </script>
           </head>
           <body style="font-family: -apple-system, BlinkMacSystemFont, sans-serif; text-align: center; padding-top: 50px; color: #333;">
-            <p>Redirecting to the App Store...</p>
+            <p>Redirecting to %s...</p>
             <p style="font-size: 14px; color: #666;">
               If you are not redirected, <a href="%s" style="color: #007aff; text-decoration: none;">click here</a>.
             </p>
@@ -57,15 +82,16 @@ public class AppStoreController {
         </html>
         """
             .formatted(
-                escape(TITLE),
-                escape(DESCRIPTION),
-                escape(TITLE),
-                escape(DESCRIPTION),
+                escape(title),
+                escape(description),
+                escape(title),
+                escape(description),
                 escape(imageUrl),
-                escape(APP_STORE_LINK),
-                escape(APP_STORE_LINK),
-                escape(APP_STORE_LINK), // For JS redirect
-                escape(APP_STORE_LINK)  // For fallback link
+                escape(pageUrl),
+                escape(pageUrl),
+                escape(destination), // For JS redirect
+                escape(destinationName),
+                escape(destination)  // For fallback link
             );
 
     return ResponseEntity.ok()
