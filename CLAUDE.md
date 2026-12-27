@@ -68,10 +68,13 @@ Read these before touching the relevant area.
 - **Native Federation builds each shared package as a self-contained chunk.** It
   does not externalise one shared package from inside another, so a diamond
   dependency gets duplicated. deck.gl is a diamond (`core` and `layers` both sit
-  on `@luma.gl/shadertools`), and two copies means shader hooks register on one
+  on `@luma.gl/shaders`), and two copies means shader hooks register on one
   `ShaderAssembler` and compile against the other — every fragment shader fails
   at runtime from a green build. Fix is `skip`, not `shared`: the whole graph
-  (`@deck.gl/*`, `@luma.gl/*`, `maplibre-gl`) is bundled into `jpss-ui`.
+  (`@deck.gl/*`, `@luma.gl/*`, `maplibre-gl`) is bundled into `jpss-ui`. Skip the
+  scopes with a regex: a string matches one entry point, and v10 imports itself
+  through subpaths (`@luma.gl/core/api`). After a bump, `remoteEntry.json` must
+  list no deck.gl or luma.gl package.
 - **maplibre-gl v6 is ESM-only and has no default export.** Use
   `import * as maplibregl from 'maplibre-gl'`. (Under v5 the rule was the exact
   opposite — it shipped UMD and only `default` worked — so do not "restore" the
@@ -162,12 +165,11 @@ Read these before touching the relevant area.
   indistinguishable from the 6.8.0 failure above and it is not maplibre — the
   same version renders perfectly once the cache is gone. It cost an afternoon
   of bisecting maplibre versions that were never broken.
-- **The globe stack is on stable `^9.4.0` and must stay in lockstep.**
-  `@deck.gl/*` and `@luma.gl/*` peer-depend on `~9.4.0` of each other, so a
-  partial bump is unresolvable; dependabot's `deckgl` group exists to keep them
-  on one PR. Do not re-pin the `9.4.0-beta.*` versions this replaced — their
-  peer metadata was self-contradictory and needed `legacy-peer-deps` in
-  `.npmrc`, which is why that file no longer exists.
+- **The globe stack is on `^10.0.0` and must stay in lockstep.**
+  `@deck.gl/*` 10.0 peer-depends on `~10.0.0` of its siblings and `~10.0.7` of
+  `@luma.gl/*`, so a partial bump is unresolvable; dependabot's `deckgl` group
+  exists to keep them on one PR. It still splits them when one releases weeks
+  before the other: hold that PR until both majors are out.
 - **`jpss-ui` runs in two shells and the difference is load-bearing.** Inside the
   host it sits under a 3.5rem header; standalone (findjo.org) there is no header
   and no host `App`. Anything the host provides has to have a standalone

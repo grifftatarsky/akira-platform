@@ -3,6 +3,7 @@ import type {
   Accessor,
   Color,
   DefaultProps,
+  LayerDrawOptions,
   LayerProps,
   Position,
   UpdateParameters,
@@ -99,7 +100,9 @@ void main(void) {
 
   // Anchor first, then offset in clip space by a pixel amount. This is the
   // billboard path ScatterplotLayer uses, and the reason the mark stays square
-  // and upright wherever it sits on the sphere.
+  // and upright wherever it sits on the sphere. Minus its v10 call to
+  // project_globe_billboard_clipspace, which lifts marks clear of a drawn globe:
+  // deck draws none here, and the lift puts overlapping stickers out of order.
   gl_Position = project_position_to_clipspace(instancePositions, instancePositions64Low, vec3(0.0), geometry.position);
   DECKGL_FILTER_GL_POSITION(gl_Position, geometry);
 
@@ -210,7 +213,7 @@ export class StickerIconLayer<DataT = unknown> extends Layer<
     return this.state['model'] as Model | undefined;
   }
 
-  override draw(): void {
+  override draw(opts: LayerDrawOptions): void {
     const model = this.model;
     const atlas = this.props.atlas as Texture | null;
     // The atlas is an async image prop; there is one frame before it resolves.
@@ -225,7 +228,7 @@ export class StickerIconLayer<DataT = unknown> extends Layer<
         sizeScale: this.props.sizeScale,
       } satisfies StickerUniformProps & { stickerAtlas: Texture },
     });
-    model.draw(this.context.renderPass);
+    model.draw(opts.renderPass, this.getModelDrawOptions(model, opts));
   }
 
   private _getModel(): Model {

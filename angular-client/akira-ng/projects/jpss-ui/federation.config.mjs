@@ -37,7 +37,7 @@ export default withNativeFederation({
     // chunk: it does not externalise one shared package from inside another. So
     // a diamond gets duplicated, and the deck.gl graph is a diamond —
     // @deck.gl/core and @deck.gl/layers both sit on @luma.gl/engine and
-    // @luma.gl/shadertools.
+    // @luma.gl/shaders.
     //
     // Shared, each deck chunk therefore ships its own ShaderAssembler. deck.gl
     // registers its shader hooks (DECKGL_FILTER_COLOR and friends) on core's
@@ -49,17 +49,12 @@ export default withNativeFederation({
     // Skipping puts the whole graph through esbuild instead, where it is
     // deduplicated the ordinary way: one luma, one assembler, one set of hooks.
     // These have to travel together, so they are skipped together.
-    '@deck.gl/core',
-    '@deck.gl/layers',
-    '@deck.gl/maplibre',
-
-    // The custom sticker layer imports Model, Geometry and Texture by name, so
-    // these are real dependencies of this project and shareAll would otherwise
-    // publish them. They belong to the same graph and must be bundled with it:
-    // shared, @luma.gl/engine becomes a chunk that imports @luma.gl/shadertools,
-    // which nothing publishes, and the remote fails to resolve on load.
-    '@luma.gl/core',
-    '@luma.gl/engine',
+    //
+    // By scope, not by name: a plain string matches only itself, and since v10
+    // the graph imports itself through subpaths (@luma.gl/core/api,
+    // @deck.gl/core/arrow), each of which would otherwise be shared.
+    /^@deck\.gl\//,
+    /^@luma\.gl\//,
 
     // maplibre-gl renders with deck against one WebGL context, so it belongs in
     // the same bundle as the rest of that graph. (Under v5 there was a second
