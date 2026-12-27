@@ -459,6 +459,7 @@
               "es-module-shims"
             ],
             "allowedCommonJsDependencies": [
+              "cdt2d",
               "earcut"
             ]
           },

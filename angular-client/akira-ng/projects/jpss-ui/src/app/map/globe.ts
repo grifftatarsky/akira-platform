@@ -31,7 +31,7 @@ import type { Map as MapLibreMap, MapMouseEvent, StyleSpecification } from 'mapl
 // removed. MapLibreOverlay is the supported replacement and takes camera state
 // through the public API.
 import { MapLibreOverlay } from '@deck.gl/maplibre';
-import { MapView, _GlobeView as GlobeView } from '@deck.gl/core';
+import { GlobeView, MapView } from '@deck.gl/core';
 import type { Layer, View } from '@deck.gl/core';
 import { ATTRIBUTION_LINKS, SKY, styleFor, styleIsRemote } from './basemap';
 import { STICKER_PICK_LAYER } from './sticker-layers';
