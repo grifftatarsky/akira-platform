@@ -12,7 +12,7 @@ networks:
 services:
   postgres:
     container_name: pgsql
-    image: postgres:18.7
+    image: postgres:19.0
     ports:
       - "5432:5432"
     env_file:
@@ -36,7 +36,7 @@ services:
   # two versions must be bumped together.
   pg-backup:
     container_name: pg-backup
-    image: postgres:18.7
+    image: postgres:19.0
     depends_on:
       postgres:
         condition: service_healthy
